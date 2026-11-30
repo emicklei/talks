@@ -1,0 +1,1 @@
+go run . -parquet /Users/emicklei/Downloads/Leilalou/archive/DODa/data
