@@ -18,14 +18,8 @@ section b {
 
 # State of Go in Data Engineering
 
-and where it (mis)fits
+using Go where Python still dominates
 
-<br>
-<br>
-<br>
-<br>
-
-... **not** created by AI
 
 <style>
 pre,code {
@@ -66,9 +60,14 @@ table,td {
 - Pandas **for Go**
 
 ---
+# Data Engineering
+
+Data engineering is the practice of building the systems that **collect, clean, store, and move raw data** so people and apps can actually use it.
+
+---
 # Parquet : File format
 
-Processing Parquest files to produce a CSV, **what does it look like in Go** ?
+Processing Parquet files to produce a CSV, **what does it look like in Go** ?
 
 ---
 # Parquet : Sources
@@ -86,6 +85,11 @@ Processing Parquest files to produce a CSV, **what does it look like in Go** ?
 | english | darija_ltn |
 |---------|----------------|
 |The car is fixed|tomobil tSawbat|
+
+---
+# Parquet : Use Apache Beam for Go
+
+Apache Beam (Batch + strEAM) is an open-source, unified model for defining **batch and streaming** data-parallel processing pipelines.
 
 ---
 # Parquet : Use Apache Beam for Go
@@ -154,12 +158,14 @@ A Jupyter Notebook is a web-based tool that lets you write and run code in small
 Most books use Python as the language, **what does it look like in Go** ?
 
 --- 
-# Jupyter Notebook : Demo
+# Jupyter Notebook
+
+demo
 
 ---
 # DuckDB
 
-DuckDB is an open-source database designed for fast data analysis directly on your computer, without needing a separate server.
+DuckDB is an open-source database designed for fast **data analysis directly on your computer**, without needing a separate server.
 
 "the SQLite for analytics"
 
@@ -194,10 +200,13 @@ defer tx.Rollback()
 (1) Atomicity, Consistency, Isolation, and Durability
 
 ---
-# DuckDB can infer schema from Parquet metadata (all files!)
+# DuckDB can infer schema (all files!)
 
 ```
-query := "CREATE TEMP TABLE parquet_import AS SELECT * FROM read_parquet([" + strings.Join(placeholders, ", ") + "], union_by_name = true)"
+query := "CREATE TEMP TABLE parquet_import AS 
+    SELECT * FROM read_parquet([" + strings.Join(placeholders, ", ") + "], 
+    union_by_name = true)"
+
 if _, err := tx.Exec(query, files...); err != nil {
     return fmt.Errorf("read Parquet files: %w", err)
 }
@@ -207,10 +216,15 @@ if _, err := tx.Exec(query, files...); err != nil {
 # DuckDB insert all entries from all files
 
 ```
-if _, err := tx.Exec("INSERT INTO " + table + " BY NAME SELECT * FROM parquet_import"); err != nil {
+if _, err := tx.Exec(
+    "INSERT INTO " + table + 
+    " BY NAME SELECT * FROM parquet_import"); err != nil {
+
     return fmt.Errorf("append Parquet data: %w", err)
 }
 ```
+
+BY NAME tells DuckDB to match source columns to destination columns by name rather than position.
 
 ---
 # DuckDB commit
@@ -255,7 +269,9 @@ Prepare and create Table
 ```
 query := "CREATE TEMP TABLE csv_import AS SELECT * FROM read_csv([" + 
     strings.Join(placeholders, ", ") + 
-    "], delim = ',', quote = '\"', escape = '\"', header = true, strict_mode = true, null_padding = true, union_by_name = true, sample_size = -1)"
+    "], delim = ',', quote = '\"', escape = '\"', 
+        header = true, strict_mode = true, null_padding = true, 
+        union_by_name = true, sample_size = -1)"
 
 if _, err := tx.Exec(query, files...); err != nil {
     return fmt.Errorf("read CSV files: %w", err)
@@ -288,13 +304,18 @@ if err != nil {
 }
 ```
 
-BY NAME tells DuckDB to match source columns to destination columns by name rather than position.
-
 --- 
 # DuckDB count the total digits used in the first column "n1" of each row
 
 ```
-query = `SELECT coalesce(sum(array_length(regexp_extract_all(CAST("n1" AS VARCHAR), '[0-9]'))), 0) FROM ` + table
+query = `SELECT 
+    coalesce(
+        sum(
+            array_length(
+                regexp_extract_all(
+                    CAST("n1" AS VARCHAR), '[0-9]'))), 0)
+    FROM ` + table
+    
 if err := db.QueryRow(query).Scan(&digits); err != nil {
     return fmt.Errorf("count n1 digits after committed import: %w", err)
 }
@@ -360,7 +381,8 @@ demo
 ---
 # Data Engineering in Go
 
-- **Pandas** and **Jupyter** have Go "look-a-likes" of strong Python libraries
+- **Pandas** and **Jupyter** have Go "look-a-likes" of strong Python solutions
+- **Jupyter Book** is nice for runnable tutorials ; Go maybe too verbose syntax
 - **DuckDB** and **Apache Beam** are very accessible from Go
     - support for batch Parquet file loading
     - support for batch CSV file loading

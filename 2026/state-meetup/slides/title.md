@@ -8,14 +8,8 @@ section b {
 
 # State of Go in Data Engineering
 
-and where it (mis)fits
+using Go where Python still dominates
 
-<br>
-<br>
-<br>
-<br>
-
-... **not** created by AI
 
 <style>
 pre,code {

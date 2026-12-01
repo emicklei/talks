@@ -1,6 +1,6 @@
 # Parquet : File format
 
-Processing Parquest files to produce a CSV, **what does it look like in Go** ?
+Processing Parquet files to produce a CSV, **what does it look like in Go** ?
 
 ---
 # Parquet : Sources
@@ -18,6 +18,11 @@ Processing Parquest files to produce a CSV, **what does it look like in Go** ?
 | english | darija_ltn |
 |---------|----------------|
 |The car is fixed|tomobil tSawbat|
+
+---
+# Parquet : Use Apache Beam for Go
+
+Apache Beam (Batch + strEAM) is an open-source, unified model for defining **batch and streaming** data-parallel processing pipelines.
 
 ---
 # Parquet : Use Apache Beam for Go
