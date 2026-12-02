@@ -18,7 +18,7 @@ section b {
 
 # State of Go in Data Engineering
 
-using Go where Python still dominates
+exploring popular frameworks
 
 
 <style>
@@ -179,6 +179,7 @@ db, err := sql.Open("duckdb", databasePath)
 if err != nil {
     return fmt.Errorf("open database: %w", err)
 }
+
 defer func() {
     if err := db.Close(); err != nil && resultErr == nil {
         resultErr = fmt.Errorf("close database: %w", err)
@@ -230,7 +231,6 @@ BY NAME tells DuckDB to match source columns to destination columns by name rath
 # DuckDB commit
 
 ```
-log.Print("Committing transaction")
 if err := tx.Commit(); err != nil {
     return fmt.Errorf("commit import: %w", err)
 }
@@ -263,6 +263,16 @@ if err := db.QueryRow(
 demo
 
 ---
+# DuckDB importing CSV files
+
+![height:500px center](./img/darija-topics-csv.png)
+
+---
+# DuckDB importing files
+
+![height:500px center](./img/time-csv.png)
+
+---
 # DuckDB and CSV
 
 Prepare and create Table
@@ -283,16 +293,6 @@ if _, err := tx.Exec(
     return fmt.Errorf("create destination table: %w", err)
 }
 ```
-
----
-# DuckDB importing files
-
-![height:500px center](./img/darija-topics-csv.png)
-
----
-# DuckDB importing files
-
-![height:500px center](./img/time-csv.png)
 
 ---
 # DuckDB importing files

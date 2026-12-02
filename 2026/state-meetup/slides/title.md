@@ -8,7 +8,7 @@ section b {
 
 # State of Go in Data Engineering
 
-using Go where Python still dominates
+exploring popular frameworks
 
 
 <style>
